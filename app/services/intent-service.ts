@@ -16,6 +16,8 @@
 import { Application, Utils } from '@nativescript/core';
 import { PedidoModel } from '../models/pedido-model';
 
+declare var android: any;
+
 export class IntentService {
 
   // ── Package name de la App 4 (destino del Intent de salida) ──────────────
@@ -58,7 +60,7 @@ export class IntentService {
       }
 
       // Accedemos al Intent nativo de Android con el que se lanzó la Activity.
-      const intent: android.content.Intent = activity.getIntent();
+      const intent: any = activity.getIntent();
 
       if (!intent) {
         console.log('[IntentService] ⚠️  No hay Intent disponible.');
@@ -66,7 +68,7 @@ export class IntentService {
       }
 
       // Leemos el Bundle de extras del Intent.
-      const extras: android.os.Bundle = intent.getExtras();
+      const extras: any = intent.getExtras();
 
       if (!extras) {
         console.log('[IntentService] ⚠️  No se recibieron extras de Intent. ' +
@@ -111,7 +113,7 @@ export class IntentService {
   static enviarDespachoAApp4(pedido: PedidoModel): void {
     try {
       // Obtenemos el contexto de la aplicación Android.
-      const context: android.content.Context = Utils.android.getApplicationContext();
+      const context: any = Utils.android.getApplicationContext();
 
       if (!context) {
         throw new Error('No se pudo obtener el contexto de Android.');

@@ -19,6 +19,8 @@ import {
 import { PedidoModel } from '../../models/pedido-model';
 import { IntentService } from '../../services/intent-service';
 
+declare var android: any;
+
 // ── Estado global de la página ──────────────────────────────────────────────
 let page: Page;
 let pedido: PedidoModel | null = null;
