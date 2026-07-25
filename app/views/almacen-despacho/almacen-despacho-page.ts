@@ -129,6 +129,29 @@ function actualizarUI(): void {
 export function onMapLoaded(args: LoadEventData): void {
   mapWebView = args.object as WebView;
 
+  // Si estamos en Android, registramos un WebViewClient personalizado
+  // que intercepta la navegación antes de que ocurra, previniendo errores
+  // y evitando congelar el hilo de JavaScript (sin usar stopLoading).
+  if (mapWebView.android) {
+    const CustomWebViewClient = (android.webkit.WebViewClient as any).extend({
+      shouldOverrideUrlLoading: function(view, request) {
+        let url = "";
+        if (typeof request === "string") {
+          url = request;
+        } else if (request && typeof request.getUrl === "function") {
+          url = request.getUrl().toString();
+        }
+
+        if (url && url.startsWith("ns-bridge://")) {
+          procesarCoordenadasBridge(url);
+          return true; // Retorna true para cancelar la navegación nativa
+        }
+        return false;
+      }
+    });
+    mapWebView.android.setWebViewClient(new CustomWebViewClient());
+  }
+
   // Coordenadas por defecto (centro de Ecuador)
   let lat = -1.8312;
   let lng = -78.1834;
@@ -150,12 +173,6 @@ export function onMapLoaded(args: LoadEventData): void {
 
   // Cargamos el HTML en el WebView.
   mapWebView.src = htmlMapa;
-
-  // Escuchamos mensajes del mapa (selección de destino).
-  mapWebView.on('loadFinished', () => {
-    mapReady = true;
-    console.log('[Mapa] Leaflet cargado correctamente.');
-  });
 }
 
 /**
@@ -273,8 +290,8 @@ function generarHTMLMapa(lat: number, lng: number, zoom: number,
         .bindPopup('<b>🏠 Destino de Entrega</b><br>Lat: ' + lat.toFixed(5) + '<br>Lng: ' + lng.toFixed(5))
         .openPopup();
 
-      // Comunicamos las coordenadas a NativeScript vía cambio de hash
-      window.location.hash = 'destino:' + lat.toFixed(6) + ',' + lng.toFixed(6);
+      // Comunicamos las coordenadas a NativeScript vía navegación ficticia
+      window.location.href = 'ns-bridge://destino/' + lat.toFixed(6) + '/' + lng.toFixed(6);
     });
 
     // ── Leyenda del mapa ──────────────────────────────────────────────
@@ -294,6 +311,9 @@ function generarHTMLMapa(lat: number, lng: number, zoom: number,
     function centerMap() {
       map.setView([${lat}, ${lng}], ${zoom});
     }
+
+    // Informar que la carga ha terminado y el mapa está listo
+    window.location.href = 'ns-bridge://ready';
   </script>
 </body>
 </html>`;
@@ -367,10 +387,8 @@ export function onDespachar(): void {
     errores.push('• La dirección de entrega es obligatoria (mín. 5 caracteres).');
   }
 
-  // Verificar si se seleccionó destino en el mapa.
-  // Intentamos leer las coordenadas desde el hash del WebView.
-  leerDestinoDelMapa();
-
+  // Ya no necesitamos leer el hash al despachar porque el evento loadStarted
+  // captura las coordenadas y actualiza el estado en tiempo real.
   if (!destinoSeleccionado) {
     errores.push('• Toca en el mapa para seleccionar el destino de entrega.');
   }
@@ -384,47 +402,42 @@ export function onDespachar(): void {
     return;
   }
 
-  // ── Confirmar envío ────────────────────────────────────────────────────
-  Dialogs.confirm({
-    title: '📦 Confirmar Despacho',
-    message: `¿Despachar ${cantidad} ${unidadSeleccionada} de ${pedido.producto} a ${cliente}?`,
-    okButtonText: 'Sí, Despachar',
-    cancelButtonText: 'Cancelar',
-  }).then((confirmed) => {
-    if (confirmed) {
-      ejecutarDespacho(cantidad, cliente, direccion);
-    }
-  });
+  // Ejecutamos directamente sin mostrar diálogo de confirmación
+  ejecutarDespacho(cantidad, cliente, direccion);
 }
 
 /**
- * Lee las coordenadas del destino seleccionado desde el hash del WebView.
+ * Procesa la URL recibida por el bridge del mapa y extrae las coordenadas o el estado de carga.
  */
-function leerDestinoDelMapa(): void {
+function procesarCoordenadasBridge(url: string): void {
   try {
-    if (mapWebView && mapWebView.android) {
-      // Obtenemos el URL actual del WebView para leer el hash.
-      const url = mapWebView.android.getUrl();
-      if (url && url.includes('#destino:')) {
-        const hash = url.split('#destino:')[1];
-        const parts = hash.split(',');
-        if (parts.length === 2) {
-          destinoLat = parseFloat(parts[0]);
-          destinoLng = parseFloat(parts[1]);
-          if (!isNaN(destinoLat) && !isNaN(destinoLng) && destinoLat !== 0) {
-            destinoSeleccionado = true;
- 
-            // Actualizamos la UI con las coordenadas del destino.
-            const lblDestino = page.getViewById<Label>('lblDestino');
-            if (lblDestino) {
-              lblDestino.text = `📍 Lat: ${destinoLat.toFixed(5)}, Lng: ${destinoLng.toFixed(5)}`;
-            }
-          }
+    const path = url.replace('ns-bridge://', '');
+    const parts = path.split('/');
+
+    if (parts[0] === 'ready') {
+      mapReady = true;
+      console.log('[Bridge] Mapa Leaflet cargado y listo.');
+      return;
+    }
+
+    if (parts[0] === 'destino' && parts.length >= 3) {
+      const lat = parseFloat(parts[1]);
+      const lng = parseFloat(parts[2]);
+      if (!isNaN(lat) && !isNaN(lng)) {
+        destinoLat = lat;
+        destinoLng = lng;
+        destinoSeleccionado = true;
+
+        // Actualizamos la UI con las coordenadas del destino.
+        const lblDestino = page.getViewById<Label>('lblDestino');
+        if (lblDestino) {
+          lblDestino.text = `📍 Lat: ${destinoLat.toFixed(5)}, Lng: ${destinoLng.toFixed(5)}`;
         }
+        console.log(`[Bridge] Destino recibido: Lat=${destinoLat}, Lng=${destinoLng}`);
       }
     }
   } catch (e) {
-    console.log('[AlmacenDespacho] Error leyendo destino del mapa:', e);
+    console.log('[Bridge] Error procesando coordenadas bridge:', e);
   }
 }
 

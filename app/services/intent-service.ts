@@ -24,7 +24,7 @@ export class IntentService {
   private static readonly PACKAGE_APP4 = 'com.epn.app4_navegacion';
 
   /** Activity principal de la App 4 que recibirá el Intent. */
-  private static readonly ACTIVITY_APP4 = 'com.epn.app4_navegacion.MainActivity';
+  private static readonly ACTIVITY_APP4 = 'com.tns.NativeScriptActivity';
 
   // ── Acciones de Intent ───────────────────────────────────────────────────
 
