@@ -1,14 +1,20 @@
 <?xml version="1.0" encoding="utf-8" ?>
+<!-- ==========================================================================
+     Colores de la App 3 - Almacén Central y Despacho.
+     Paleta verde coherente con la App 2 (#2E7D32).
+     ========================================================================== -->
 <resources>
-    <!-- The default color of the ActionBar -->
-    <color name="ns_primary">#F5F5F5</color>
+    <!-- Color principal: Verde institucional/sanitario -->
+    <color name="ns_primary">#2E7D32</color>
 	
-    <!-- (API21+) The color of the status bar and contextual app bars; this is normally a dark version of colorPrimary. -->
-    <color name="ns_primaryDark">#757575</color>
+    <!-- Color oscuro del statusBar (verde más oscuro) -->
+    <color name="ns_primaryDark">#1B5E20</color>
 
-    <!-- The color of UI controls such as check boxes, radio buttons, and edit text boxes. -->
-	<color name="ns_accent">#65ADF1</color>
+    <!-- Color de acentos/controles UI -->
+	<color name="ns_accent">#4CAF50</color>
 
-    <!-- this is unused in the default themes, so we might want to remove it? -->
-    <!-- <color name="ns_blue">#272734</color> -->
+    <!-- Colores adicionales -->
+    <color name="ns_white">#FFFFFF</color>
+    <color name="ns_surface">#F5F5F5</color>
+    <color name="ns_error">#C62828</color>
 </resources>

@@ -1,0 +1,133 @@
+<!-- ==========================================================================
+     ARCHIVO: app/views/almacen-despacho/almacen-despacho-page.xml
+     DESCRIPCIÓN: Layout principal de la App 3 - Almacén Central y Despacho.
+                  Diseño visual que replica exactamente la App 2 (Flutter):
+                  - ActionBar verde con subtítulo del lote y botón de recarga
+                  - Mapa OpenStreetMap (WebView + Leaflet.js) ~45%
+                  - Formulario oscuro con scroll ~55%
+                  - Campos con bordes outline y Material Icons
+                  - Botón verde de ancho completo con icono Send
+     ========================================================================== -->
+
+<Page xmlns="http://schemas.nativescript.org/tns.xsd"
+      navigatingTo="onNavigatingTo"
+      class="page">
+
+  <!-- ── ActionBar: Barra superior verde con botón de recarga nativo ──────── -->
+  <ActionBar class="action-bar">
+    <NavigationButton visibility="collapsed" />
+    <ActionItem ios.position="right" android.position="right" tap="onReloadIntent">
+      <Label text="&#xe5d5;" class="action-icon material-icon" />
+    </ActionItem>
+    <Label text="Almacén Central" class="action-bar-title" />
+  </ActionBar>
+
+  <!-- ── Contenido principal ─────────────────────────────────────────────── -->
+  <GridLayout rows="auto, *, 2*" class="main-container">
+
+    <!-- ── Subtítulo debajo del ActionBar (como App 2) ───────────────────── -->
+    <StackLayout row="0" class="subtitle-bar">
+      <Label id="lblSubtitulo" text="Lote: cargando..."
+             class="subtitle-text" />
+    </StackLayout>
+
+    <!-- ════════════════════════════════════════════════════════════════════ -->
+    <!-- SECCIÓN MAPA (fila 1): WebView con OpenStreetMap + Leaflet.js     -->
+    <!-- ════════════════════════════════════════════════════════════════════ -->
+    <GridLayout row="1" class="map-container">
+      <WebView id="mapWebView" loaded="onMapLoaded" class="map-webview" />
+
+      <!-- Tarjeta de coordenadas superpuesta (estilo idéntico a App 2) -->
+      <GridLayout rows="auto" columns="auto, *, auto"
+                  class="coords-card"
+                  verticalAlignment="bottom"
+                  marginBottom="12" marginLeft="12" marginRight="12">
+        <Label col="0" text="&#xe0c8;" class="coords-icon material-icon" />
+        <Label col="1" id="lblCoordenadas" text="Cargando ubicación..."
+               class="coords-text" />
+        <Label col="2" text="&#xe3e4;" class="coords-center-btn material-icon" tap="onCenterMap" />
+      </GridLayout>
+    </GridLayout>
+
+    <!-- ════════════════════════════════════════════════════════════════════ -->
+    <!-- SECCIÓN FORMULARIO (fila 2): Datos de despacho con scroll         -->
+    <!-- ════════════════════════════════════════════════════════════════════ -->
+    <ScrollView row="2" class="form-scroll">
+      <StackLayout class="form-container">
+
+        <!-- ── Indicador de arrastre (gris, como App 2) ───────────────── -->
+        <StackLayout class="drag-indicator" />
+
+        <!-- ── Título del formulario ──────────────────────────────────── -->
+        <Label text="Formulario de Despacho" class="form-title" />
+        <Label text="Completa todos los campos antes de despachar."
+               class="form-description" />
+
+        <StackLayout class="divider" />
+
+        <!-- ── Resumen del Lote Certificado (solo lectura, como App 2) ── -->
+        <StackLayout class="resumen-card">
+          <GridLayout columns="auto, *" class="resumen-header">
+            <Label col="0" text="&#xe8f9;" class="resumen-icon material-icon" />
+            <Label col="1" text="Datos del Lote Certificado"
+                   class="resumen-title" />
+          </GridLayout>
+          <Label id="lblResumenLote" text="Cargando datos..."
+                 class="resumen-body" textWrap="true" />
+        </StackLayout>
+
+        <!-- ── Campo: ID del Pedido (auto-generado, deshabilitado) ─────── -->
+        <GridLayout columns="auto, *" class="field-container">
+          <Label col="0" text="&#xe892;" class="field-icon material-icon" />
+          <TextField col="1" id="txtIdPedido" hint="ID Pedido (auto-generado)"
+                     class="input-field-disabled" editable="false" />
+        </GridLayout>
+
+        <!-- ── Campo: Cantidad a Despachar ────────────────────────────── -->
+        <GridLayout columns="auto, *, auto" class="field-container">
+          <Label col="0" text="&#xe24b;" class="field-icon material-icon" />
+          <TextField col="1" id="txtCantidad" hint="Cantidad a despachar *"
+                     class="input-field" keyboardType="number" />
+          <!-- Selector de Unidad de Medida -->
+          <StackLayout col="2" class="unit-selector" tap="onSelectUnidad">
+            <Label id="lblUnidad" text="kg ▼" class="unit-label" />
+          </StackLayout>
+        </GridLayout>
+
+        <!-- ── Campo: Nombre del Cliente ──────────────────────────────── -->
+        <GridLayout columns="auto, *" class="field-container">
+          <Label col="0" text="&#xe7fd;" class="field-icon material-icon" />
+          <TextField col="1" id="txtCliente" hint="Nombre del cliente *"
+                     class="input-field" autocapitalizationType="words" />
+        </GridLayout>
+
+        <!-- ── Campo: Dirección de Entrega ────────────────────────────── -->
+        <GridLayout columns="auto, *" class="field-container">
+          <Label col="0" text="&#xe88a;" class="field-icon material-icon" />
+          <TextView col="1" id="txtDireccion" hint="Dirección de entrega *"
+                    class="input-field textarea-field" />
+        </GridLayout>
+
+        <!-- ── Tarjeta de Destino (coordenadas del mapa) ──────────────── -->
+        <StackLayout class="destino-card">
+          <GridLayout columns="auto, *" class="resumen-header">
+            <Label col="0" text="&#xe55b;" class="resumen-icon material-icon" />
+            <Label col="1" text="Destino de Entrega"
+                   class="resumen-title" />
+          </GridLayout>
+          <Label id="lblDestino"
+                 text="Toca en el mapa para seleccionar el destino de entrega"
+                 class="destino-hint" textWrap="true" />
+        </StackLayout>
+
+        <!-- ── Botón principal: Despachar y Enviar (estilo custom button con icono) ── -->
+        <GridLayout id="btnDespachar" columns="auto, auto" class="btn-despachar" tap="onDespachar">
+          <Label col="0" text="&#xe163;" class="btn-icon material-icon" />
+          <Label col="1" id="lblBtnText" text="Despachar y Enviar" class="btn-text" />
+        </GridLayout>
+
+      </StackLayout>
+    </ScrollView>
+
+  </GridLayout>
+</Page>

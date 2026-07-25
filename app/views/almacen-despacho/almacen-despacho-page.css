@@ -1,0 +1,287 @@
+/* =============================================================================
+   ARCHIVO: app/views/almacen-despacho/almacen-despacho-page.css
+   DESCRIPCIÓN: Estilos de la pantalla Almacén Central y Despacho.
+                TEMA OSCURO que replica exactamente el diseño de la App 2 (Flutter):
+                - Fondo negro/gris oscuro (#121212)
+                - Campos con bordes outline sobre fondo oscuro (#2A2A2A)
+                - Tarjetas con fondo gris oscuro elevado (#2A2A2A)
+                - ActionBar verde #1B5E20 con título blanco
+                - Botón principal verde con icono Send y texto
+   ============================================================================= */
+
+/* ── Página Base (fondo oscuro como App 2) ───────────────────────────────── */
+.page {
+  background-color: #121212;
+}
+
+/* ── Custom Font Support: Material Icons ──────────────────────────────────── */
+.material-icon {
+  font-family: "MaterialIcons-Regular", "Material Icons";
+}
+
+/* ── ActionBar Verde ─────────────────────────────────────────────────────── */
+.action-bar {
+  background-color: #1B5E20;
+  color: #FFFFFF;
+}
+
+.action-bar-title {
+  font-size: 20;
+  font-weight: bold;
+  color: #FFFFFF;
+  horizontal-align: center;
+}
+
+.action-icon {
+  font-size: 22;
+  color: #FFFFFF;
+  margin-right: 16;
+  vertical-align: center;
+}
+
+/* ── Subtítulo debajo del ActionBar ──────────────────────────────────────── */
+.subtitle-bar {
+  background-color: #1B5E20;
+  padding: 0 16 8 16;
+}
+
+.subtitle-text {
+  font-size: 12;
+  color: rgba(255, 255, 255, 0.75);
+  horizontal-align: center;
+}
+
+/* ── Contenedor Principal ────────────────────────────────────────────────── */
+.main-container {
+  background-color: #121212;
+}
+
+/* ── Mapa ────────────────────────────────────────────────────────────────── */
+.map-container {
+  background-color: #1E1E1E;
+}
+
+.map-webview {
+  width: 100%;
+  height: 100%;
+}
+
+/* ── Tarjeta de coordenadas superpuesta (como App 2) ─────────────────────── */
+.coords-card {
+  background-color: rgba(0, 0, 0, 0.80);
+  border-radius: 12;
+  padding: 10 14;
+  margin: 0 12 12 12;
+}
+
+.coords-icon {
+  font-size: 18;
+  color: #E91E63;
+  vertical-align: center;
+  margin-right: 6;
+}
+
+.coords-text {
+  color: #FFFFFF;
+  font-size: 12;
+  vertical-align: center;
+}
+
+.coords-center-btn {
+  color: rgba(255, 255, 255, 0.75);
+  font-size: 20;
+  vertical-align: center;
+  padding: 4;
+}
+
+/* ── Formulario (fondo oscuro con esquinas redondeadas arriba) ────────────── */
+.form-scroll {
+  background-color: #121212;
+  border-radius: 20 20 0 0;
+}
+
+.form-container {
+  padding: 16 20 24 20;
+  background-color: #121212;
+}
+
+/* ── Indicador de arrastre (gris como App 2) ─────────────────────────────── */
+.drag-indicator {
+  width: 40;
+  height: 4;
+  background-color: #616161;
+  border-radius: 2;
+  horizontal-align: center;
+  margin-bottom: 16;
+}
+
+/* ── Subtítulo con ID del lote ───────────────────────────────────────────── */
+.form-subtitle {
+  font-size: 12;
+  color: rgba(255, 255, 255, 0.70);
+  margin-bottom: 4;
+}
+
+/* ── Título del formulario (blanco, como App 2) ──────────────────────────── */
+.form-title {
+  font-size: 18;
+  font-weight: bold;
+  color: #FFFFFF;
+}
+
+.form-description {
+  font-size: 13;
+  color: #9E9E9E;
+  margin-top: 4;
+}
+
+/* ── Divider ─────────────────────────────────────────────────────────────── */
+.divider {
+  height: 1;
+  background-color: #333333;
+  margin: 12 0 16 0;
+}
+
+/* ── Tarjeta de resumen del lote certificado (fondo oscuro elevado) ───────── */
+.resumen-card {
+  background-color: #2A2A2A;
+  border-radius: 12;
+  padding: 14;
+  margin-bottom: 16;
+}
+
+.resumen-header {
+  margin-bottom: 8;
+}
+
+.resumen-icon {
+  font-size: 18;
+  vertical-align: center;
+  color: #4CAF50;
+  margin-right: 8;
+}
+
+.resumen-title {
+  font-weight: bold;
+  font-size: 13;
+  color: #4CAF50;
+  vertical-align: center;
+}
+
+.resumen-body {
+  font-size: 12;
+  color: #E0E0E0;
+  line-height: 5;
+}
+
+/* ── Campos del formulario (outline sobre fondo oscuro, como App 2) ──────── */
+.field-container {
+  margin-bottom: 14;
+  background-color: #2A2A2A;
+  border-radius: 12;
+  border-width: 1;
+  border-color: #555555;
+  padding: 4 16;
+}
+
+.field-icon {
+  font-size: 20;
+  color: #9E9E9E;
+  vertical-align: center;
+  margin-right: 12;
+  width: 28;
+}
+
+.input-field {
+  font-size: 14;
+  color: #FFFFFF;
+  placeholder-color: #9E9E9E;
+  border-width: 0;
+  background-color: transparent;
+  padding: 12 4;
+}
+
+.textarea-field {
+  min-height: 60;
+}
+
+/* ── Campo deshabilitado (ID Pedido auto-generado) ───────────────────────── */
+.input-field-disabled {
+  font-size: 14;
+  color: #BDBDBD;
+  placeholder-color: #757575;
+  border-width: 0;
+  background-color: transparent;
+  padding: 12 4;
+}
+
+/* ── Selector de unidad ──────────────────────────────────────────────────── */
+.unit-selector {
+  background-color: rgba(76, 175, 80, 0.15);
+  border-radius: 8;
+  padding: 8 12;
+  vertical-align: center;
+}
+
+.unit-label {
+  font-size: 13;
+  font-weight: bold;
+  color: #4CAF50;
+}
+
+/* ── Tarjeta de destino (fondo azul oscuro) ──────────────────────────────── */
+.destino-card {
+  background-color: #2A2A2A;
+  border-radius: 12;
+  padding: 14;
+  margin-bottom: 16;
+}
+
+.destino-card .resumen-icon {
+  color: #2196F3;
+}
+
+.destino-card .resumen-title {
+  color: #2196F3;
+}
+
+.destino-hint {
+  font-size: 12;
+  color: #9E9E9E;
+  font-style: italic;
+}
+
+/* ── Botón principal: Despachar (verde como App 2) ───────────────────────── */
+.btn-despachar {
+  background-color: #2E7D32;
+  border-radius: 14;
+  padding: 14 24;
+  margin-top: 12;
+  margin-bottom: 24;
+  height: 52;
+  horizontal-align: stretch;
+  vertical-align: center;
+}
+
+.btn-despachar:active {
+  background-color: #1B5E20;
+}
+
+.btn-despachar[isEnabled=false] {
+  background-color: #1B5E20;
+  opacity: 0.5;
+}
+
+.btn-icon {
+  color: #FFFFFF;
+  font-size: 20;
+  vertical-align: center;
+  margin-right: 8;
+}
+
+.btn-text {
+  color: #FFFFFF;
+  font-size: 15;
+  font-weight: bold;
+  vertical-align: center;
+}

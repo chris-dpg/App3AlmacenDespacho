@@ -1,4 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- ==========================================================================
+     ARCHIVO: App_Resources/Android/src/main/AndroidManifest.xml
+     DESCRIPCIÓN: Manifiesto de Android para la App 3 - Almacén Central y Despacho.
+                  Declara:
+                  1. Permisos de red (tiles OSM) y ubicación (GPS)
+                  2. Intent-filter para recibir datos de la App 2
+                  3. Nombre de la app visible: "Almacén Central"
+     ========================================================================== -->
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
 	package="__PACKAGE__">
 
@@ -8,22 +16,27 @@
 		android:largeScreens="true"
 		android:xlargeScreens="true"/>
 
-	<uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE"/>
-	<uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE"/>
+	<!-- Permisos de red (tiles OpenStreetMap) -->
 	<uses-permission android:name="android.permission.INTERNET"/>
 	<uses-permission android:name="android.permission.ACCESS_NETWORK_STATE"/>
+	<!-- Ubicación precisa (GPS) -->
+	<uses-permission android:name="android.permission.ACCESS_FINE_LOCATION"/>
+	<!-- Ubicación aproximada (red Wi-Fi / celular) -->
+	<uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION"/>
+	<uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE"/>
+	<uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE"/>
 
 	<application
 		android:name="com.tns.NativeScriptApplication"
 		android:allowBackup="true"
 		android:icon="@mipmap/ic_launcher"
-		android:label="@string/app_name"
+		android:label="Almacén Central"
 		android:theme="@style/AppTheme"
 		android:hardwareAccelerated="true">
 
 		<activity
 			android:name="com.tns.NativeScriptActivity"
-			android:label="@string/title_activity_kimera"
+			android:label="Almacén Central"
 			android:configChanges="keyboard|keyboardHidden|orientation|screenSize|smallestScreenSize|screenLayout|locale|uiMode"
 			android:theme="@style/LaunchScreenTheme"
 			android:hardwareAccelerated="true"
@@ -32,11 +45,40 @@
 
 			<meta-data android:name="SET_THEME_ON_LAUNCH" android:resource="@style/AppTheme" />
 
+			<!-- INTENT-FILTER 1: Lanzador estándar del sistema -->
 			<intent-filter>
 				<action android:name="android.intent.action.MAIN" />
 				<category android:name="android.intent.category.LAUNCHER" />
 			</intent-filter>
+
+			<!-- INTENT-FILTER 2: Recibe Intent de la App 2 (com.epn.app2_inspeccion)
+			     La App 2 lanza un Intent con acción "com.epn.app2.ENVIAR_AUDITORIA". -->
+			<intent-filter>
+				<action android:name="com.epn.app2.ENVIAR_AUDITORIA" />
+				<category android:name="android.intent.category.DEFAULT" />
+			</intent-filter>
+
 		</activity>
 		<activity android:name="com.tns.ErrorReportActivity"/>
+
+		<!-- Alias to resolve explicit intent from App 2 targeting com.epn.app3_despacho.MainActivity -->
+		<activity-alias
+			android:name="com.epn.app3_despacho.MainActivity"
+			android:targetActivity="com.tns.NativeScriptActivity"
+			android:exported="true">
+			<intent-filter>
+				<action android:name="com.epn.app2.ENVIAR_AUDITORIA" />
+				<category android:name="android.intent.category.DEFAULT" />
+			</intent-filter>
+		</activity-alias>
 	</application>
+
+	<!-- Required to query activities that can process text -->
+	<queries>
+		<intent>
+			<action android:name="android.intent.action.PROCESS_TEXT"/>
+			<data android:mimeType="text/plain"/>
+		</intent>
+	</queries>
+
 </manifest>

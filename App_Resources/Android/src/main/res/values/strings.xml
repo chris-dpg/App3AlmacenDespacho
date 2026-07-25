@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- ==========================================================================
+     Cadenas de texto de la App 3 - Almacén Central y Despacho.
+     ========================================================================== -->
+<resources>
+    <string name="app_name">Almacén Central</string>
+    <string name="title_activity_kimera">Almacén Central</string>
+</resources>

@@ -1,1 +1,7 @@
-<Frame defaultPage="home/home-page" />
+<!-- ==========================================================================
+     ARCHIVO: app/app-root.xml
+     DESCRIPCIÓN: Punto de entrada de la navegación. Define el Frame principal
+                  y la página por defecto (almacen-despacho-page).
+                  Se aplica la clase 'ns-dark' para forzar el tema oscuro.
+     ========================================================================== -->
+<Frame defaultPage="views/almacen-despacho/almacen-despacho-page" class="ns-dark" />
